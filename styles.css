@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Start Screen */
+.start-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.start-content p {
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+#startBtn {
+  padding: 15px 30px;
+  border-radius: 30px;
+  border: none;
+  background: #fff;
+  color: #ff4f7b;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+/* Story Screen */
+.story-container {
+  width: 90%;
+  max-width: 400px;
+  height: 70vh;
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  background: #000;
+}
+
+/* Blurred background */
+.story-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.8);
+  transform: scale(1.2);
+}
+
+/* Foreground image (never cropped) */
+.story-container img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Message Screen */
+.message-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 500px;
+  backdrop-filter: blur(10px);
+}
+
+.message-card h2 {
+  margin-bottom: 15px;
+}
+
+.message-card p {
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.signature {
+  display: block;
+  margin-top: 20px;
+  opacity: 0.9;
+}
+
+/* Hearts */
+#hearts span {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  animation: float 6s linear infinite;
+  font-size: 20px;
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
